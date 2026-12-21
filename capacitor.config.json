@@ -1,0 +1,14 @@
+{
+  "appId": "com.sumiai.assistant",
+  "appName": "SUMI AI",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#07060b",
+    "allowMixedContent": false
+  }
+}
