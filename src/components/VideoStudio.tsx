@@ -1,3 +1,4 @@
+﻿import { apiUrl } from '../lib/api';
 import { useState } from 'react';
 import { Download, Film, Loader2 } from 'lucide-react';
 import type { GeneratedMedia, LanguageMode } from '../types/sumi';
@@ -25,7 +26,7 @@ export function VideoStudio({ language, gallery, onVideoCreated }: VideoStudioPr
     setLoading(true);
     setError(null);
     try {
-      const resp = await fetch('/api/media/video', {
+      const resp = await fetch(apiUrl('/api/media/video'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: prompt.trim(), aspectRatio, duration }),
@@ -124,7 +125,7 @@ export function VideoStudio({ language, gallery, onVideoCreated }: VideoStudioPr
 
         {loading && (
           <p className="text-xs text-violet-600 dark:text-violet-300">
-            Rendering video on the server. This typically takes 20–60 seconds.
+            Rendering video on the server. This typically takes 20â€“60 seconds.
           </p>
         )}
 
@@ -162,7 +163,7 @@ export function VideoStudio({ language, gallery, onVideoCreated }: VideoStudioPr
                   <div className="min-w-0">
                     <p className="text-sm text-neutral-800 dark:text-neutral-100">{item.prompt}</p>
                     <p className="mt-1 text-xs text-neutral-500 tabular-nums">
-                      {item.aspectRatio} · {item.duration || '5s'} · {new Date(item.createdAt).toLocaleTimeString()}
+                      {item.aspectRatio} Â· {item.duration || '5s'} Â· {new Date(item.createdAt).toLocaleTimeString()}
                     </p>
                   </div>
                   <a
@@ -183,3 +184,5 @@ export function VideoStudio({ language, gallery, onVideoCreated }: VideoStudioPr
     </div>
   );
 }
+
+

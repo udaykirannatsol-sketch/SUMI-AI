@@ -1,3 +1,4 @@
+﻿import { apiUrl } from '../lib/api';
 import { useState } from 'react';
 import { Download, Image as ImageIcon, Loader2 } from 'lucide-react';
 import type { GeneratedMedia, LanguageMode } from '../types/sumi';
@@ -24,7 +25,7 @@ export function ImageStudio({ language, gallery, onImageCreated }: ImageStudioPr
     setLoading(true);
     setError(null);
     try {
-      const resp = await fetch('/api/media/image', {
+      const resp = await fetch(apiUrl('/api/media/image'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: prompt.trim(), aspectRatio }),
@@ -136,7 +137,7 @@ export function ImageStudio({ language, gallery, onImageCreated }: ImageStudioPr
                       {item.prompt}
                     </p>
                     <p className="mt-1 text-xs text-neutral-500 tabular-nums">
-                      {item.aspectRatio} · {new Date(item.createdAt).toLocaleTimeString()}
+                      {item.aspectRatio} Â· {new Date(item.createdAt).toLocaleTimeString()}
                     </p>
                   </div>
                   <a
@@ -157,3 +158,5 @@ export function ImageStudio({ language, gallery, onImageCreated }: ImageStudioPr
     </div>
   );
 }
+
+

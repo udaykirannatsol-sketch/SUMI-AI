@@ -1,3 +1,4 @@
+﻿import { apiUrl } from './lib/api';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowUp,
@@ -265,7 +266,7 @@ export default function App() {
 
   // Fetch server integration readiness booleans
   useEffect(() => {
-    fetch('/api/health')
+    fetch(apiUrl('/api/health'))
       .then((r) => r.json())
       .then((data: ServerHealth) => setHealth(data))
       .catch(() => setHealth({ ok: false, geminiConfigured: false, sarvamConfigured: false }));
@@ -325,7 +326,7 @@ export default function App() {
       // Prefer Sarvam AI Telugu/English TTS when server key is configured
       if (health?.sarvamConfigured) {
         try {
-          const resp = await fetch('/api/sarvam/tts', {
+          const resp = await fetch(apiUrl('/api/sarvam/tts'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -458,7 +459,7 @@ export default function App() {
               })),
           }));
 
-        const resp = await fetch('/api/chat', {
+        const resp = await fetch(apiUrl('/api/chat'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           signal: controller.signal,
@@ -626,7 +627,7 @@ export default function App() {
         const transcript = res?.[0]?.transcript?.trim() || '';
         if (!transcript) continue;
         const parsed = parseAssistantCommand(transcript, contacts, customApps, language);
-        if (parsed || /\b(sumi|సూమి|సుమి)\b/i.test(transcript)) {
+        if (parsed || /\b(sumi|à°¸à±‚à°®à°¿|à°¸à±à°®à°¿)\b/i.test(transcript)) {
           void handleSendRef.current?.(transcript, undefined, true);
         }
       }
@@ -697,7 +698,7 @@ export default function App() {
     const isTe = containsTeluguScript(msg.content);
     setTranslatingId(msg.id);
     try {
-      const resp = await fetch('/api/sarvam/translate', {
+      const resp = await fetch(apiUrl('/api/sarvam/translate'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -842,7 +843,7 @@ export default function App() {
         setIsTranscribing(true);
         try {
           const audioBase64 = await blobToBase64(blob);
-          const resp = await fetch('/api/sarvam/stt', {
+          const resp = await fetch(apiUrl('/api/sarvam/stt'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -883,7 +884,7 @@ export default function App() {
     if (downloadingZip) return;
     setDownloadingZip(true);
     try {
-      const resp = await fetch('/api/export-zip');
+      const resp = await fetch(apiUrl('/api/export-zip'));
       if (!resp.ok) throw new Error('ZIP export failed.');
       const blob = await resp.blob();
       const url = URL.createObjectURL(blob);
@@ -1468,3 +1469,5 @@ export default function App() {
     </div>
   );
 }
+
+
